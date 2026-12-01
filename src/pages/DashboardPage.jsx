@@ -4,7 +4,6 @@ import { useBankSampah } from '../context/useBankSampah';
 
 import RecentDepositsTable from '../components/dashboard/RecentDepositsTable';
 import StatCard from '../components/dashboard/StatCard';
-import WasteCompositionCard from '../components/dashboard/WasteCompositionCard';
 
 function formatRupiah(value) {
   return new Intl.NumberFormat('id-ID', {
@@ -52,7 +51,6 @@ function isCompleted(transaction) {
 export default function DashboardPage() {
   const {
     nasabahList,
-    sampahList,
     transaksiList,
     penarikanList,
   } = useBankSampah();
@@ -85,7 +83,7 @@ export default function DashboardPage() {
     // Total berat sampah dengan satuan Kg.
     const totalKg = completedTransactions.reduce((total, trx) => {
       const itemKg = (trx.items || []).reduce((sum, item) => {
-        if (item.satuan !== 'Kg') return sum;
+        if (String(item.satuan || '').trim().toLowerCase() !== 'kg') return sum;
 
         return sum + Number(item.berat || 0);
       }, 0);
@@ -116,7 +114,7 @@ export default function DashboardPage() {
       if (!customerId) return;
 
       const beratKg = (trx.items || []).reduce((sum, item) => {
-        if (item.satuan !== 'Kg') return sum;
+        if (String(item.satuan || '').trim().toLowerCase() !== 'kg') return sum;
 
         return sum + Number(item.berat || 0);
       }, 0);
@@ -223,20 +221,20 @@ export default function DashboardPage() {
       </section>
 
       {/* Konten Dashboard */}
-      <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+      <section className="full">
         <div className="xl:col-span-2">
           <RecentDepositsTable
             transaksiList={dashboardData.recentTransactions}
           />
         </div>
 
-        <div>
+        {/* <div>
           <WasteCompositionCard
             transaksiList={dashboardData.currentMonthTransactions}
             sampahList={sampahList}
             nasabahTeraktif={dashboardData.nasabahTeraktifText}
           />
-        </div>
+        </div> */}
       </section>
     </div>
   );

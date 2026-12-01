@@ -51,7 +51,7 @@ export default function TransaksiDetailModal({ transaksi, onClose }) {
         </div>
 
         {/* Isi Nota */}
-        <div className="space-y-5 p-6">
+        <div className="print-receipt space-y-5 p-6">
           {/* Kop Nota */}
           <div className="flex items-start justify-between border-b border-dashed border-slate-300 pb-4">
             <div className="flex items-center gap-3">

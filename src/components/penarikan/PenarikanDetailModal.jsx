@@ -51,7 +51,7 @@ export default function PenarikanDetailModal({ penarikan, onClose }) {
         </div>
 
         {/* Isi Bukti Penarikan */}
-        <div className="space-y-5 p-6">
+        <div className="print-receipt space-y-5 p-6">
           <div className="flex items-start justify-between border-b border-dashed border-slate-300 pb-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">

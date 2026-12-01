@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
+import logo from '../assets/logo-tooman.png';
 
 export default function LoginPage({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -32,8 +33,12 @@ export default function LoginPage({ onLoginSuccess }) {
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
             <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 text-3xl mb-4">
-                ♻️
+            <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-2xl bg-emerald-100 mb-4">
+            <img
+                src={logo}
+                alt="Logo Tooman"
+                className="w-12 h-12 object-contain"
+                />
             </div>
 
             <h1 className="text-2xl font-bold text-gray-800">

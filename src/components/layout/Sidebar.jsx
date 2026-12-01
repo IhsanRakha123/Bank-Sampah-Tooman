@@ -3,13 +3,13 @@ import {
   ArrowUpFromLine,
   FileBarChart2,
   LayoutDashboard,
-  Leaf,
   Recycle,
   Users,
   Wallet,
   X,
 } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/dummyData';
+import logo from '../../assets/logo-tooman.png';
 
 const ICON_MAP = {
   LayoutDashboard,
@@ -44,16 +44,24 @@ export default function Sidebar({ activeMenu, onSelectMenu, isOpen, onClose }) {
       >
         {/* Logo & Nama Aplikasi */}
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold leading-tight text-slate-900">
-                Tooman
-              </p>
-            </div>
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center">
+            <img
+              src={logo}
+              alt="Logo Tooman"
+              className="h-9 w-9 object-contain"
+            />
           </div>
+
+          <div>
+            <p className="text-sm font-bold leading-tight text-slate-900">
+              Tooman
+            </p>
+            <p className="text-[10px] text-slate-500">
+              Bank Sampah Digital
+            </p>
+          </div>
+        </div>
 
           <button
             type="button"
@@ -98,18 +106,6 @@ export default function Sidebar({ activeMenu, onSelectMenu, isOpen, onClose }) {
             );
           })}
         </nav>
-
-        {/* Catatan Tahap Pengembangan */}
-        <div className="border-t border-slate-200 p-4">
-          <div className="rounded-xl bg-emerald-50/80 p-3.5">
-            <p className="text-xs font-semibold text-emerald-800">
-              Tahap 1 — UI Dashboard
-            </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-emerald-700">
-              Menggunakan data dummy. Integrasi Supabase akan ditambahkan di tahap berikutnya.
-            </p>
-          </div>
-        </div>
       </aside>
     </>
   );

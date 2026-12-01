@@ -27,7 +27,7 @@ export default function WasteCompositionCard({
   transaksiList.forEach((trx) => {
     (trx.items || []).forEach((item) => {
       // Grafik komposisi hanya menggunakan satuan Kg.
-      if (item.satuan !== 'Kg') return;
+      if (String(item.satuan || '').trim().toLowerCase() !== 'kg') return;
 
       const jenisSampah = sampahList.find(
         (sampah) =>

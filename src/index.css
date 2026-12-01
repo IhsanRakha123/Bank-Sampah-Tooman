@@ -5,3 +5,49 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  /* Saat modal bukti transaksi/penarikan terbuka, cetak hanya bagian .print-receipt */
+  body:has(.print-receipt) {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.print-receipt)
+    :not(:has(.print-receipt)):not(.print-receipt):not(.print-receipt *) {
+    display: none !important;
+  }
+
+  body:has(.print-receipt) :has(.print-receipt) {
+    position: static !important;
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+  }
+
+  body:has(.print-receipt) .print-receipt {
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

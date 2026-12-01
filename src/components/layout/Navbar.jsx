@@ -1,7 +1,6 @@
 
 import { useState, useEffect, useRef } from 'react';
 import {
-  Bell,
   Menu,
   User,
   ChevronDown,
@@ -51,14 +50,14 @@ export default function Navbar({ pageTitle, onOpenSidebar, onLogout }) {
       <div className="flex items-center gap-3 sm:gap-4">
 
         {/* Notifikasi */}
-        <button
+        {/* <button
           type="button"
           className="relative rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700"
           aria-label="Notifikasi"
         >
           <Bell className="h-4 w-4" />
           <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500" />
-        </button>
+        </button> */}
 
         {/* Profil Pengurus */}
         <div className="relative" ref={profileRef}>
